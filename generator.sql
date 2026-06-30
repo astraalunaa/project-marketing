@@ -267,14 +267,14 @@ INSERT INTO "Status" ("status_id","name") VALUES
 
 -- Users (8 users total)
 INSERT INTO "Users" ("user_id","role_id","username","displayname","password","email") VALUES
-  (1,1,'alice_admin','Alice Admin','$2y$10$examplehash1','alice@example.com'),
-  (2,2,'bob_mod','Bob Moderator','$2y$10$examplehash2','bob@example.com'),
-  (3,3,'carl_user','Carl User','$2y$10$examplehash3','carl@example.com'),
-  (4,3,'diana_user','Diana Putri','$2y$10$examplehash4','diana@example.com'),
-  (5,3,'eko_user','Eko Nugroho','$2y$10$examplehash5','eko@example.com'),
-  (6,3,'fina_user','Fina Rahma','$2y$10$examplehash6','fina@example.com'),
-  (7,2,'gilang_mod','Gilang Moderator','$2y$10$examplehash7','gilang@example.com'),
-  (8,3,'heni_user','Heni Susanti','$2y$10$examplehash8','heni@example.com');
+  (1,1,'alice_admin','Alice Admin','password123','alice@example.com'),
+  (2,2,'bob_mod','Bob Moderator','password123','bob@example.com'),
+  (3,3,'carl_user','Carl User','password123','carl@example.com'),
+  (4,3,'diana_user','Diana Putri','password123','diana@example.com'),
+  (5,3,'eko_user','Eko Nugroho','password123','eko@example.com'),
+  (6,3,'fina_user','Fina Rahma','password123','fina@example.com'),
+  (7,2,'gilang_mod','Gilang Moderator','password123','gilang@example.com'),
+  (8,3,'heni_user','Heni Susanti','password123','heni@example.com');
 
 -- Primary addresses (one per user)
 INSERT INTO "Addresses" ("address_id","user_id","full_name","street_name","zip_id","is_primary","notes") VALUES

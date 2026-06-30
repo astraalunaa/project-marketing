@@ -9,7 +9,7 @@ public class JdbcConnection {
     private static Optional<Connection> connection = Optional.empty();
 
     public static Optional<Connection> getConnection() {
-        // ✅ FIX: Cek juga apakah koneksi masih hidup (isClosed) sebelum re-use
+        // Cek juga apakah koneksi masih hidup (isClosed) sebelum re-use
         try {
             if (connection.isPresent() && !connection.get().isClosed()) {
                 return connection;
@@ -27,7 +27,7 @@ public class JdbcConnection {
             );
             System.out.println("Koneksi database berhasil!");
         } catch (SQLException ex) {
-            // ✅ FIX: Reset ke empty agar percobaan berikutnya tidak memakai koneksi gagal
+            // Reset ke empty agar percobaan berikutnya tidak memakai koneksi gagal
             connection = Optional.empty();
             ex.printStackTrace();
         }

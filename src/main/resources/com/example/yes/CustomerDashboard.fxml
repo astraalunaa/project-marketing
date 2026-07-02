@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.layout.FlowPane?>
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.yes.CustomerDashboardController"
+      spacing="10" style="-fx-padding: 20; -fx-pref-width: 800; -fx-pref-height: 600;">
+
+    <HBox alignment="CENTER_LEFT">
+        <Label text="Dashboard Pelanggan" style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+        <Region HBox.hgrow="ALWAYS" />
+        <Button text="Logout" onAction="#logout" style="-fx-background-color: #e74c3c; -fx-text-fill: white; -fx-font-weight: bold;"/>
+    </HBox>
+
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE">
+
+        <Tab text="Katalog Produk">
+            <ScrollPane fitToWidth="true" style="-fx-background: #f5f5f5; -fx-background-color: #f5f5f5;">
+                <FlowPane fx:id="flowShop" hgap="15" vgap="15" style="-fx-padding: 15; -fx-background-color: #f5f5f5;"/>
+            </ScrollPane>
+        </Tab>
+
+        <Tab text="Pesanan Saya &amp; Riwayat">
+            <VBox spacing="10" style="-fx-padding: 10;">
+                <TableView fx:id="tableMyOrders" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colOrderId" text="ID Order" prefWidth="80"/>
+                        <TableColumn fx:id="colOrderDate" text="Tanggal" prefWidth="150"/>
+                        <TableColumn fx:id="colOrderProduct" text="Produk" prefWidth="200"/>
+                        <TableColumn fx:id="colOrderVariant" text="Varian" prefWidth="150"/>
+                        <TableColumn fx:id="colOrderStatus" text="Status" prefWidth="100"/>
+                    </columns>
+                </TableView>
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <Button text="Refresh Tabel" onAction="#loadMyOrdersData"/>
+                    <Button text="Hapus / Batalkan Pesanan" onAction="#cancelOrder"
+                            style="-fx-background-color: #e67e22; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 20;"/>
+                </HBox>
+            </VBox>
+        </Tab>
+
+    </TabPane>
+</VBox>

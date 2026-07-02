@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.yes.CustomerHistoryController"
+      spacing="15" style="-fx-padding: 20;">
+
+    <Label text="Riwayat Transaksi Pelanggan" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 0 0 10 0;">
+        <TextField fx:id="txtSearchCustomer" promptText="Cari nama pelanggan..." prefWidth="200"/>
+        <ComboBox fx:id="comboFilterProduct" prefWidth="180"/>
+        <Label text="Urutkan:"/>
+        <ComboBox fx:id="comboSort" prefWidth="180"/>
+    </HBox>
+    <TableView fx:id="tableHistory" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colDate" text="Tanggal" prefWidth="150"/>
+            <TableColumn fx:id="colCustomer" text="Pelanggan" prefWidth="150"/>
+            <TableColumn fx:id="colProduct" text="Produk" prefWidth="150"/>
+            <TableColumn fx:id="colVariant" text="Varian" prefWidth="150"/>
+            <TableColumn fx:id="colQty" text="Qty" prefWidth="50"/>
+            <TableColumn fx:id="colTotal" text="Total Harga" prefWidth="120"/>
+            <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+        </columns>
+    </TableView>
+</VBox>
